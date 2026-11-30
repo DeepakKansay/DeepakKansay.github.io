@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Task</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Task">
+<meta name="theme-color" content="#0369a1">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin:0; min-height:100%; background:#0369a1; color:#fff; font:16px -apple-system, sans-serif; }
+  body { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; padding:24px; box-sizing:border-box; }
+  img { width:88px; height:88px; border-radius:22px; box-shadow:0 12px 28px rgba(0,0,0,.25); }
+  a { color:#bae6fd; }
+  form { display:flex; flex-direction:column; gap:12px; width:100%; max-width:340px; }
+  input { font:inherit; padding:12px; border-radius:12px; border:none; }
+  button { font:inherit; font-weight:700; padding:13px; border-radius:12px; border:none; background:#fff; color:#0369a1; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<img src="icon-180.png" alt="">
+<div id="msg">Opening My Task…</div>
+<form id="setup" hidden>
+  <div>Paste your My Task link once. It is saved only on this phone.</div>
+  <input id="u" type="url" placeholder="https://script.google.com/…/exec?k=…" autocomplete="off">
+  <button type="submit">Save and open</button>
+</form>
+<a id="reset" href="#" hidden>Change saved link</a>
+<script>
+  var KEY = 'launcher:' + location.pathname;
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var saved = get();
+  if (saved && location.hash !== '#change') { location.replace(saved); }
+  else {
+    document.getElementById('msg').hidden = true;
+    document.getElementById('setup').hidden = false;
+    document.getElementById('setup').onsubmit = function (e) {
+      e.preventDefault();
+      var v = document.getElementById('u').value.trim();
+      if (!/^https:\/\/script\.google\.com\//.test(v)) { alert('Please paste the full script.google.com link.'); return; }
+      set(v); location.replace(v);
+    };
+  }
+</script>
+</body>
+</html>

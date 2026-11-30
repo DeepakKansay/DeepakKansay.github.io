@@ -12,16 +12,29 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-  html, body { margin:0; height:100%; background:#be123c; color:#fff; font:15px -apple-system, sans-serif; }
-  body { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; padding:24px; box-sizing:border-box; }
-  img { width:84px; height:84px; border-radius:22px; }
+  html, body { margin:0; min-height:100%; background:#be123c; color:#fff; font:16px -apple-system, sans-serif; }
+  body { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; padding:24px; box-sizing:border-box; }
+  img { width:88px; height:88px; border-radius:22px; box-shadow:0 12px 28px rgba(0,0,0,.25); }
   a { color:#fde68a; }
+  form { display:flex; flex-direction:column; gap:12px; width:100%; max-width:340px; }
+  input { font:inherit; padding:12px; border-radius:12px; border:none; }
+  button { font:inherit; font-weight:700; padding:13px; border-radius:12px; border:none; background:#fff; color:#be123c; }
+  [hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <img src="icon-180.png" alt="">
-<div>Opening Sales Field MIS…</div>
-<a id="go" href="https://claude.ai/artifact/YJ1qdoMfJVCu8bhcuhqVDQ">Tap here if it doesn't open</a>
-<script>location.href = document.getElementById('go').href;</script>
+<div id="msg">Opening Sales Field MIS…</div>
+<div id="add" hidden>Tap <b>Share → Add to Home Screen</b> to add <b>Sales MIS</b>.</div>
+<a id="go" href="https://claude.ai/artifact/YJ1qdoMfJVCu8bhcuhqVDQ">Open Sales Field MIS</a>
+<script>
+  // Open straight away when launched from the home screen; otherwise show how to add it.
+  if (navigator.standalone || location.hash === '#open') { location.replace(document.getElementById('go').href); }
+  else {
+    document.getElementById('msg').hidden = true;
+    document.getElementById('add').hidden = false;
+    history.replaceState(null, '', '#open');
+  }
+</script>
 </body>
 </html>
